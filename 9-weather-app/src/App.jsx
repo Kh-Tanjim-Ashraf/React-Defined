@@ -1,8 +1,13 @@
+import SearchForm from "./components/SearchForm";
+import WeatherCard from "./components/WeatherCard";
+
 function App() {
   return (
-    <>
-      <h1 className="text-4xl text-red-300">Hello World</h1>
-    </>
+    <div className="min-h-screen flex flex-col items-center justify-center gap-8">
+      <h1 className="text-4xl font-bold">Weather App</h1>
+      <SearchForm />
+      <WeatherCard />
+    </div>
   );
 }
 
