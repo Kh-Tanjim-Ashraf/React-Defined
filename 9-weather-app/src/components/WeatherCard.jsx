@@ -1,8 +1,10 @@
 import { MapPin, Droplet, Wind, Thermometer } from "lucide-react";
 
 export default function WeatherCard({ loading, data }) {
-  const iconCode = data?.weather?.[0]?.icon ?? "03d";
-  const description = data?.weather?.[0]?.description ?? "Weather condition";
+  const weatherMain = data?.main;
+  const weatherMetadata = data?.weather?.[0];
+  const iconCode = weatherMetadata?.icon ?? "03d";
+  const description = weatherMetadata?.description ?? "Weather condition";
 
   const weatherIconURL = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
 
@@ -39,7 +41,7 @@ export default function WeatherCard({ loading, data }) {
                 </div>
                 {/* Temparature */}
                 <p className="font-bold text-5xl text-blue-500 py-1">
-                  {data?.main?.temp} °C
+                  {weatherMain?.temp} °C
                 </p>
                 {/* Weather Description */}
                 <p className="text-xl font-semibold py-2">
@@ -61,7 +63,7 @@ export default function WeatherCard({ loading, data }) {
               {/* Text,Value-Part (Right/Col) */}
               <div className="flex flex-col text-slate-800">
                 <p className="text-sm">Humidity</p>
-                <p className="font-semibold">78%</p>
+                <p className="font-semibold">{weatherMain?.humidity}%</p>
               </div>
             </div>
             {/* Wind (Flex) */}
@@ -73,7 +75,7 @@ export default function WeatherCard({ loading, data }) {
               {/* Text,Value-Part (Right/Col) */}
               <div className="flex flex-col text-slate-800">
                 <p className="text-sm">Wind</p>
-                <p className="font-semibold">12 km/h</p>
+                <p className="font-semibold">{data?.wind?.speed} km/h</p>
               </div>
             </div>
             {/* Feels Like (Flex) */}
@@ -85,7 +87,7 @@ export default function WeatherCard({ loading, data }) {
               {/* Text,Value-Part (Right/Col) */}
               <div className="flex flex-col text-slate-800">
                 <p className="text-sm">Feels Like</p>
-                <p className="font-semibold">36°C</p>
+                <p className="font-semibold">{weatherMain?.feels_like}</p>
               </div>
             </div>
           </div>
