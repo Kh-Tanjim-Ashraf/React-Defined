@@ -1,10 +1,18 @@
-export default function SearchForm() {
+export default function SearchForm({ city, setCity, handleSearch }) {
+  function handleSubmit(e) {
+    e.preventDefault();
+    console.log(city);
+    handleSearch(city);
+  }
+
   return (
-    <div className="flex gap-2">
+    <form className="flex gap-2" onSubmit={handleSubmit}>
       <input
         type="text"
         placeholder="Search by cities..."
+        value={city}
         className="flex-1 px-4 py-2 rounded-xl border border-gray-300 outline-none focus:border-blue-500"
+        onChange={(e) => setCity(e.target.value)}
       />
       <button
         type="submit"
@@ -12,6 +20,6 @@ export default function SearchForm() {
       >
         Search
       </button>
-    </div>
+    </form>
   );
 }
